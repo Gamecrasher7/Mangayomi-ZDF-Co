@@ -8,9 +8,18 @@
         "iconUrl": "https://www.google.com/s2/favicons?sz=256&domain=mediathekviewweb.de",
         "typeSource": "single",
         "itemType": 1,
-        "version": "0.1.0",
+        "version": "0.1.1",
         "pkgPath": "anime/src/de/mediathek.js",
         "sourceCodeLanguage": 1,
-        "sourceCodeUrl": "https://raw.githubusercontent.com/Gamecrasher7/Mangayomi-ZDF-Co/main/javascript/anime/src/de/mediathek.js"
+        "sourceCodeUrl": "https://raw.githubusercontent.com/Gamecrasher7/Mangayomi-ZDF-Co/main/javascript/anime/src/de/mediathek.js",
+        "dateFormat": "",
+        "dateFormatLocale": "",
+        "isNsfw": false,
+        "hasCloudflare": false,
+        "isManga": false,
+        "isFullData": false,
+        "appMinVerReq": "0.5.0",
+        "additionalParams": "",
+        "notes": ""
     }
 ]
