@@ -1,15 +1,27 @@
-const mangayomiSources = [{
-    "name": "Mediathek",
-    "id": 918273645,
-    "lang": "de",
-    "baseUrl": "https://mediathekviewweb.de",
-    "apiUrl": "https://mediathekviewweb.de/api/query",
-    "iconUrl": "https://www.google.com/s2/favicons?sz=256&domain=mediathekviewweb.de",
-    "typeSource": "single",
-    "itemType": 1,
-    "version": "0.1.0",
-    "pkgPath": "anime/src/de/mediathek.js"
-}];
+const mangayomiSources = [
+    {
+        "name": "Mediathek",
+        "id": 604918273,
+        "baseUrl": "https://mediathekviewweb.de",
+        "lang": "de",
+        "typeSource": "single",
+        "iconUrl": "https://www.google.com/s2/favicons?sz=256&domain=mediathekviewweb.de",
+        "dateFormat": "",
+        "dateFormatLocale": "",
+        "isNsfw": false,
+        "hasCloudflare": false,
+        "sourceCodeUrl": "https://raw.githubusercontent.com/Gamecrasher7/Mangayomi-ZDF-Co/refs/heads/main/javascript/anime/src/de/mediathek.js",
+        "apiUrl": "https://mediathekviewweb.de/api/query",
+        "version": "0.1.2",
+        "isManga": false,
+        "itemType": 1,
+        "isFullData": false,
+        "appMinVerReq": "0.5.0",
+        "additionalParams": "",
+        "sourceCodeLanguage": 1,
+        "notes": ""
+    }
+];
 
 // Werte entsprechen den Sendernamen in der MediathekViewWeb-Datenbank
 const CHANNELS = ["ARD", "ZDF", "ARTE.DE", "3Sat", "BR", "HR", "MDR", "NDR", "RBB",
