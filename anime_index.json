@@ -1,0 +1,16 @@
+[
+    {
+        "name": "Mediathek",
+        "id": 918273645,
+        "lang": "de",
+        "baseUrl": "https://mediathekviewweb.de",
+        "apiUrl": "https://mediathekviewweb.de/api/query",
+        "iconUrl": "https://www.google.com/s2/favicons?sz=256&domain=mediathekviewweb.de",
+        "typeSource": "single",
+        "itemType": 1,
+        "version": "0.1.0",
+        "pkgPath": "anime/src/de/mediathek.js",
+        "sourceCodeLanguage": 1,
+        "sourceCodeUrl": "https://raw.githubusercontent.com/Gamecrasher7/Mangayomi-ZDF-Co/main/javascript/anime/src/de/mediathek.js"
+    }
+]
