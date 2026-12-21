@@ -12,7 +12,7 @@ const mangayomiSources = [
         "hasCloudflare": false,
         "sourceCodeUrl": "https://raw.githubusercontent.com/Gamecrasher7/Mangayomi-ZDF-Co/refs/heads/main/javascript/anime/src/de/mediathek.js",
         "apiUrl": "https://mediathekviewweb.de/api/query",
-        "version": "0.1.2",
+        "version": "0.1.3",
         "isManga": false,
         "itemType": 1,
         "isFullData": false,
@@ -27,6 +27,8 @@ const mangayomiSources = [
 const CHANNELS = ["ARD", "ZDF", "ARTE.DE", "3Sat", "BR", "HR", "MDR", "NDR", "RBB",
     "SR", "SWR", "WDR", "PHOENIX", "KiKA", "ONE", "ARD-alpha", "ZDF-tivi", "Funk.net"];
 const SKIP = /audiodeskription|hörfassung|gebärdensprache|trailer/i;
+
+const COVERS = {};
 
 class DefaultExtension extends MProvider {
     constructor() {
@@ -54,9 +56,28 @@ class DefaultExtension extends MProvider {
         return json.result;
     }
 
+    // Liest das Vorschaubild (og:image) der Mediathek-Seite, sonst App-Icon
+    async cover(page) {
+        if (!page) return this.source.iconUrl;
+        if (COVERS[page]) return COVERS[page];
+        try {
+            const res = await this.client.get(page);
+            const tag = (res.body.match(/<meta[^>]+og:image["'][^>]*>/i) || [""])[0];
+            const hit = tag.match(/content=["']([^"']+)["']/i);
+            if (hit) {
+                let img = hit[1].replace(/&amp;/g, "&");
+                if (img.startsWith("//")) img = "https:" + img;
+                if (img.startsWith("http")) return (COVERS[page] = img);
+            }
+        } catch (e) {
+            // Seite nicht erreichbar: Icon verwenden
+        }
+        return this.source.iconUrl;
+    }
+
     // Fasst einzelne Videos zu Sendungen (Sender + Thema) zusammen
     async shows(queries, page, minMinutes) {
-        const size = 500;
+        const size = 80; // kleiner, weil pro Sendung ein Cover geladen wird
         const result = await this.query(queries, (page - 1) * size, size, minMinutes);
         const seen = {};
         const list = [];
@@ -65,7 +86,14 @@ class DefaultExtension extends MProvider {
             const link = encodeURIComponent(item.channel) + "|" + encodeURIComponent(item.topic);
             if (seen[link]) continue;
             seen[link] = true;
-            list.push({ name: item.topic + " (" + item.channel + ")", imageUrl: this.source.iconUrl, link: link });
+            list.push({ name: item.topic + " (" + item.channel + ")", page: item.url_website, link: link });
+        }
+        // Cover in kleinen Gruppen parallel laden
+        for (let i = 0; i < list.length; i += 8) {
+            await Promise.all(list.slice(i, i + 8).map(async show => {
+                show.imageUrl = await this.cover(show.page);
+                delete show.page;
+            }));
         }
         return { list: list, hasNextPage: page * size < result.queryInfo.totalResults };
     }
@@ -100,11 +128,13 @@ class DefaultExtension extends MProvider {
         const seen = {};
         const chapters = [];
         let description = "";
+        let website = "";
         for (const item of result.results) {
             if (item.channel !== channel || item.topic !== topic || SKIP.test(item.title)) continue;
             const key = item.title + "|" + item.duration;
             if (seen[key]) continue;
             seen[key] = true;
+            if (!website) website = item.url_website;
             if (!description) description = item.description || "";
             chapters.push({
                 name: item.title,
@@ -119,7 +149,7 @@ class DefaultExtension extends MProvider {
         }
         return {
             name: topic,
-            imageUrl: this.source.iconUrl,
+            imageUrl: await this.cover(website),
             description: description,
             author: channel,
             genre: [channel],
