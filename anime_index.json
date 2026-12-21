@@ -1,7 +1,7 @@
 [
     {
         "name": "Mediathek",
-        "id": 918273645,
+        "id": 604918273,
         "baseUrl": "https://mediathekviewweb.de",
         "lang": "de",
         "typeSource": "single",
@@ -12,7 +12,7 @@
         "hasCloudflare": false,
         "sourceCodeUrl": "https://raw.githubusercontent.com/Gamecrasher7/Mangayomi-ZDF-Co/refs/heads/main/javascript/anime/src/de/mediathek.js",
         "apiUrl": "https://mediathekviewweb.de/api/query",
-        "version": "0.1.1",
+        "version": "0.1.2",
         "isManga": false,
         "itemType": 1,
         "isFullData": false,
