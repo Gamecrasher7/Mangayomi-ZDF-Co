@@ -12,7 +12,7 @@ const mangayomiSources = [
         "hasCloudflare": false,
         "sourceCodeUrl": "https://raw.githubusercontent.com/Gamecrasher7/Mangayomi-ZDF-Co/refs/heads/main/javascript/anime/src/de/mediathek.js",
         "apiUrl": "https://mediathekviewweb.de/api/query",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "isManga": false,
         "itemType": 1,
         "isFullData": false,
@@ -29,6 +29,10 @@ const CHANNELS = ["ARD", "ZDF", "ARTE.DE", "3Sat", "BR", "HR", "MDR", "NDR", "RB
 const SKIP = /audiodeskription|hörfassung|gebärdensprache|trailer/i;
 
 const COVERS = {};
+
+// Passt Querformat-Bilder vollständig ins Hochformat ein (Balken statt Zuschnitt)
+const poster = img => "https://wsrv.nl/?url=" + encodeURIComponent(img) +
+    "&w=600&h=900&fit=contain&cbg=101117&output=jpg";
 
 class DefaultExtension extends MProvider {
     constructor() {
@@ -67,7 +71,7 @@ class DefaultExtension extends MProvider {
             if (hit) {
                 let img = hit[1].replace(/&amp;/g, "&");
                 if (img.startsWith("//")) img = "https:" + img;
-                if (img.startsWith("http")) return (COVERS[page] = img);
+                if (img.startsWith("http")) return (COVERS[page] = poster(img));
             }
         } catch (e) {
             // Seite nicht erreichbar: Icon verwenden
