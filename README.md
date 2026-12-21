@@ -10,7 +10,7 @@ This repository contains the available JavaScript anime extension catalogue for 
 
 | Name | Version | Language | Last Updated |
 |------|---------|----------|---------------|
-| Mediathek | 0.1.2 | de | 21.12.2026 |
+| Mediathek | 0.1.3 | de | 21.12.2026 |
 
 </details>
 
